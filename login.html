@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal Login Tim — NOVERASITE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                            950: '#2e1065',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-brand-50 via-white to-purple-50 text-slate-800 antialiased flex flex-col justify-between">
+
+    <!-- HEADER KECIL -->
+    <header class="w-full px-4 sm:px-8 py-5">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <a href="index.html" class="flex items-center gap-3">
+                <img src="logo.png" alt="Logo NOVERASITE" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';" class="h-9 w-9 object-contain rounded-xl shadow-sm bg-white">
+                <div style="display:none;" class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-900 items-center justify-center text-white font-extrabold text-base">
+                    N
+                </div>
+                <span class="font-extrabold text-lg tracking-tight text-slate-900">NOVERA<span class="text-brand-600">SITE</span></span>
+            </a>
+
+            <a href="index.html" class="text-xs sm:text-sm font-semibold text-slate-600 hover:text-brand-700 transition">
+                ← Kembali ke Halaman Utama
+            </a>
+        </div>
+    </header>
+
+    <!-- KARTU LOGIN -->
+    <main class="flex-1 flex items-center justify-center px-4 py-10">
+        <div class="w-full max-w-md bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-brand-950/5 p-7 sm:p-9">
+            <div class="text-center mb-7">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 border border-brand-200/70 text-brand-700 text-[11px] font-bold uppercase tracking-wider mb-3">
+                    Akses Internal Terbatas
+                </span>
+                <h1 class="text-2xl font-extrabold text-slate-900">Masuk ke Dashboard Tim</h1>
+                <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
+                    Gunakan akun terdaftar untuk mengelola layanan, pesanan klien, dan operasional NOVERASITE.
+                </p>
+            </div>
+
+            <form id="loginForm" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Email Tim</label>
+                    <input type="email" id="emailInput" required placeholder="nama@noverasite.id" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/10">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kata Sandi</label>
+                    <input type="password" id="passwordInput" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/10">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Mode Peran (Simulasi Awal)</label>
+                    <select id="roleSelect" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-slate-50 font-medium text-slate-700 focus:outline-none focus:border-brand-600">
+                        <option value="admin">Admin (Pemilik / Pengelola Penuh)</option>
+                        <option value="member">Anggota Tim (Staf / Operasional)</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-600/20 transition mt-2">
+                    Masuk ke Dashboard
+                </button>
+            </form>
+
+            <div class="mt-6 pt-5 border-t border-slate-100 text-center">
+                <p class="text-[11px] text-slate-400 leading-relaxed">
+                    Saat ini menggunakan sesi lokal sementara untuk pengujian tampilan. Nantinya akan terhubung penuh ke sistem login aman Supabase.
+                </p>
+            </div>
+        </div>
+    </main>
+    <!-- FOOTER KECIL -->
+    <footer class="py-5 px-4 text-center text-xs text-slate-400">
+        © 2026 NOVERASITE. Portal Internal Admin & Anggota.
+    </footer>
+
+    <script>
+        document.getElementById('loginForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('emailInput').value.trim();
+            const role = document.getElementById('roleSelect').value;
+
+            const sessionData = {
+                email: email,
+                role: role,
+                loggedInAt: new Date().toISOString()
+            };
+
+            localStorage.setItem('noverasite_session', JSON.stringify(sessionData));
+            window.location.href = 'dashboard.html';
+        });
+    </script>
+</body>
+</html>
