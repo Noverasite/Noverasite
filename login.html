@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Portal Login Tim — NOVERASITE</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
@@ -33,7 +34,6 @@
 </head>
 <body class="min-h-screen bg-gradient-to-br from-brand-50 via-white to-purple-50 text-slate-800 antialiased flex flex-col justify-between">
 
-    <!-- HEADER KECIL -->
     <header class="w-full px-4 sm:px-8 py-5">
         <div class="max-w-6xl mx-auto flex items-center justify-between">
             <a href="index.html" class="flex items-center gap-3">
@@ -50,16 +50,15 @@
         </div>
     </header>
 
-    <!-- KARTU LOGIN -->
     <main class="flex-1 flex items-center justify-center px-4 py-10">
         <div class="w-full max-w-md bg-white rounded-3xl border border-slate-200/80 shadow-xl shadow-brand-950/5 p-7 sm:p-9">
             <div class="text-center mb-7">
                 <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-50 border border-brand-200/70 text-brand-700 text-[11px] font-bold uppercase tracking-wider mb-3">
-                    Akses Internal Terbatas
+                    Autentikasi Aman Supabase
                 </span>
                 <h1 class="text-2xl font-extrabold text-slate-900">Masuk ke Dashboard Tim</h1>
                 <p class="text-xs sm:text-sm text-slate-500 mt-1.5">
-                    Gunakan akun terdaftar untuk mengelola layanan, pesanan klien, dan operasional NOVERASITE.
+                    Gunakan akun resmi Admin atau Anggota Tim NOVERASITE.
                 </p>
             </div>
 
@@ -74,44 +73,44 @@
                     <input type="password" id="passwordInput" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-600 focus:ring-2 focus:ring-brand-600/10">
                 </div>
 
-                <div>
-                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Mode Peran (Simulasi Awal)</label>
-                    <select id="roleSelect" class="w-full px-4 py-3 rounded-xl border border-slate-200 text-sm bg-slate-50 font-medium text-slate-700 focus:outline-none focus:border-brand-600">
-                        <option value="admin">Admin (Pemilik / Pengelola Penuh)</option>
-                        <option value="member">Anggota Tim (Staf / Operasional)</option>
-                    </select>
-                </div>
-
-                <button type="submit" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-600/20 transition mt-2">
+                <button type="submit" id="loginBtn" class="w-full py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-bold text-sm shadow-md shadow-brand-600/20 transition mt-2">
                     Masuk ke Dashboard
                 </button>
+                <p id="loginError" class="text-xs text-center text-rose-600 font-semibold hidden pt-1"></p>
             </form>
-
-            <div class="mt-6 pt-5 border-t border-slate-100 text-center">
-                <p class="text-[11px] text-slate-400 leading-relaxed">
-                    Saat ini menggunakan sesi lokal sementara untuk pengujian tampilan. Nantinya akan terhubung penuh ke sistem login aman Supabase.
-                </p>
-            </div>
         </div>
     </main>
-    <!-- FOOTER KECIL -->
+
     <footer class="py-5 px-4 text-center text-xs text-slate-400">
         © 2026 NOVERASITE. Portal Internal Admin & Anggota.
     </footer>
 
     <script>
-        document.getElementById('loginForm').addEventListener('submit', function(e) {
+        const SUPABASE_URL = 'https://kquujwgjgmupklgpdubb.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_Ab-ieUejcaun_a9U83AVBQ_xbB28p4a';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        document.getElementById('loginForm').addEventListener('submit', async function(e) {
             e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            const errMsg = document.getElementById('loginError');
             const email = document.getElementById('emailInput').value.trim();
-            const role = document.getElementById('roleSelect').value;
+            const password = document.getElementById('passwordInput').value;
 
-            const sessionData = {
-                email: email,
-                role: role,
-                loggedInAt: new Date().toISOString()
-            };
+            btn.disabled = true;
+            btn.textContent = 'Memeriksa akun...';
+            errMsg.classList.add('hidden');
 
-            localStorage.setItem('noverasite_session', JSON.stringify(sessionData));
+            const { error } = await supabaseClient.auth.signInWithPassword({ email, password });
+
+            if (error) {
+                btn.disabled = false;
+                btn.textContent = 'Masuk ke Dashboard';
+                errMsg.textContent = 'Login gagal: ' + error.message;
+                errMsg.classList.remove('hidden');
+                return;
+            }
+
             window.location.href = 'dashboard.html';
         });
     </script>
