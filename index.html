@@ -432,14 +432,48 @@
         </div>
     </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script>
-        document.getElementById('formPermintaan').addEventListener('submit', function(e) {
+        const SUPABASE_URL = 'https://kquujwgjgmupklgpdubb.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_Ab-ieUejcaun_a9U83AVBQ_xbB28p4a';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        document.getElementById('formPermintaan').addEventListener('submit', async function(e) {
             e.preventDefault();
+            const btn = this.querySelector('button[type="submit"]');
             const status = document.getElementById('statusForm');
-            status.textContent = "Permintaan konsultasi berhasil dikirim! Tim NOVERASITE akan segera menghubungi Anda.";
+
+            const namaKlien = document.getElementById('namaKlien').value.trim();
+            const waKlien = document.getElementById('waKlien').value.trim();
+            const namaUsaha = document.getElementById('namaUsaha').value.trim();
+            const kebutuhanKlien = document.getElementById('kebutuhanKlien').value.trim();
+
+            btn.disabled = true;
+            btn.textContent = 'Mengirim...';
             status.classList.remove('hidden');
-            this.reset();
+            status.textContent = 'Menyimpan permintaan ke sistem NOVERASITE...';
+
+            const { error } = await supabaseClient
+                .from('permintaan_klien')
+                .insert([{
+                    nama_klien: namaKlien,
+                    wa_klien: waKlien,
+                    nama_usaha: namaUsaha,
+                    kebutuhan: kebutuhanKlien,
+                    status: 'Baru Masuk'
+                }]);
+
+            btn.disabled = false;
+            btn.textContent = 'Kirim Permintaan ke Tim NOVERASITE';
+
+            if (error) {
+                status.textContent = 'Gagal mengirim data: ' + error.message;
+            } else {
+                status.textContent = 'Permintaan konsultasi berhasil tersimpan! Tim NOVERASITE akan segera menghubungi Anda.';
+                this.reset();
+            }
         });
     </script>
 </body>
-                    </html>
+</html>
+
