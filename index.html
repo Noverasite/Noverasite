@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NOVERASITE — Solusi Digital & Administrasi UMKM</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#f5f3ff',
+                            100: '#ede9fe',
+                            200: '#ddd6fe',
+                            500: '#8b5cf6',
+                            600: '#7c3aed',
+                            700: '#6d28d9',
+                            800: '#5b21b6',
+                            900: '#4c1d95',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-brand-600 selection:text-white">
+
+    <!-- NAVBAR -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <a href="#" class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-brand-600 to-brand-800 flex items-center justify-center text-white font-extrabold text-lg shadow-sm">
+                        N
+                    </div>
+                    <span class="font-extrabold text-xl tracking-tight text-slate-900">NOVERA<span class="text-brand-600">SITE</span></span>
+                </a>
+
+                <!-- Menu Desktop -->
+                <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+                    <a href="#layanan" class="hover:text-brand-600 transition">Layanan</a>
+                    <a href="#produk" class="hover:text-brand-600 transition">Produk Digital</a>
+                    <a href="#cara-kerja" class="hover:text-brand-600 transition">Cara Kerja</a>
+                </div>
+
+                <!-- Tombol Aksi -->
+                <div class="flex items-center gap-3">
+                    <a href="login.html" class="text-sm font-semibold text-brand-700 bg-brand-50 hover:bg-brand-100 px-4 py-2 rounded-xl transition">
+                        Login Tim
+                    </a>
+                    <a href="#konsultasi" class="hidden sm:inline-block text-sm font-semibold text-white bg-brand-600 hover:bg-brand-700 px-4 py-2 rounded-xl shadow-sm transition">
+                        Hubungi Kami
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28 bg-gradient-to-b from-brand-50/70 via-white to-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-100/80 text-brand-800 text-xs font-semibold mb-6">
+                <span class="w-2 h-2 rounded-full bg-brand-600"></span>
+                Mitra Digitalisasi UMKM, Toko & Warung
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight max-w-3xl mx-auto">
+                Kelola Operasional Usaha Lebih Rapi, Cepat, dan <span class="text-brand-600">Profesional</span>
+            </h1>
+            <p class="mt-5 text-base sm:text-lg text-slate-600 max-w-2xl mx-auto leading-relaxed">
+                NOVERASITE menghadirkan sistem pencatatan transaksi, pengelolaan stok barang, dan administrasi digital yang mudah digunakan—dirancang khusus untuk kebutuhan toko kelontong, warung, dan bisnis berkembang.
+            </p>
+            <div class="mt-8 flex flex-col sm:flex-row justify-center gap-3.5">
+                <a href="#produk" class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm shadow-md shadow-brand-600/20 transition">
+                    Lihat Solusi Kami
+                </a>
+                <a href="#konsultasi" class="px-6 py-3.5 rounded-xl bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-semibold text-sm transition">
+                    Konsultasi Kebutuhan Usaha
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- LAYANAN UTAMA -->
+    <section id="layanan" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Fokus Layanan Kami</h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">Membantu pelaku usaha beralih dari catatan manual ke sistem digital yang praktis diakses dari HP maupun komputer.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1 -->
+                <div class="p-7 rounded-2xl border border-slate-100 bg-white hover:border-brand-200 hover:shadow-lg hover:shadow-brand-900/5 transition">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Sistem Kasir & Transaksi</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Pencatatan penjualan harian otomatis sehingga pemilik usaha dapat memantau pemasukan tanpa harus menghitung nota kertas satu per satu.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="p-7 rounded-2xl border border-slate-100 bg-white hover:border-brand-200 hover:shadow-lg hover:shadow-brand-900/5 transition">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Manajemen Stok & Inventaris</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Pantau jumlah barang masuk, barang keluar, dan peringatan stok menipis secara langsung agar operasional toko tidak terhambat.</p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="p-7 rounded-2xl border border-slate-100 bg-white hover:border-brand-200 hover:shadow-lg hover:shadow-brand-900/5 transition">
+                    <div class="w-12 h-12 rounded-xl bg-brand-50 text-brand-600 flex items-center justify-center mb-5">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Penyesuaian Alur Usaha</h3>
+                    <p class="text-sm text-slate-600 leading-relaxed">Setiap toko memiliki cara kerja berbeda. Kami menyesuaikan fitur administrasi dan laporan keuangan agar pas dengan kebutuhan usaha Anda.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUK UNGGULAN -->
+    <section id="produk" class="py-16 sm:py-24 bg-brand-50/50 border-y border-brand-100/60">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-white rounded-3xl p-8 sm:p-12 border border-brand-100 shadow-sm grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+                <div>
+                    <span class="inline-block px-3 py-1 rounded-lg bg-brand-100 text-brand-700 text-xs font-bold uppercase tracking-wider mb-4">
+                        Produk Digital Utama
+                    </span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mb-4">Noveraa POS & Administrasi</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed mb-6">
+                        Aplikasi administrasi dan kasir berbasis web yang siap digunakan untuk toko kelontong, warung, maupun ritel skala kecil. Ringan dijalankan lewat HP Android maupun laptop.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-700 mb-8">
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold">✓</span>
+                            Dashboard ringkasan penjualan & stok barang interaktif
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold">✓</span>
+                            Pembagian hak akses akun (Pemilik / Admin & Karyawan)
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="w-5 h-5 rounded-full bg-brand-100 text-brand-600 flex items-center justify-center text-xs font-bold">✓</span>
+                            Data tersimpan aman di cloud dan dapat disesuaikan
+                        </li>
+                    </ul>
+                    <a href="#konsultasi" class="inline-block px-6 py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
+                        Ajukan Pembuatan Sistem
+                    </a>
+                </div>
+
+                <!-- Ilustrasi Preview Dashboard -->
+                <div class="bg-slate-50 rounded-2xl p-5 border border-slate-200/80 shadow-inner">
+                    <div class="bg-white rounded-xl p-4 border border-slate-100 shadow-sm">
+                        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <div class="w-3 h-3 rounded-full bg-brand-500"></div>
+                                <span class="text-xs font-bold text-slate-700">Preview Dashboard Noveraa POS</span>
+                            </div>
+                            <span class="text-[11px] px-2 py-0.5 rounded bg-brand-50 text-brand-700 font-medium">Multi-Akses</span>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 mb-4">
+                            <div class="p-3 rounded-lg bg-brand-50/70 border border-brand-100">
+                                <p class="text-[11px] text-slate-500">Ringkasan Penjualan</p>
+                                <p class="text-sm font-bold text-brand-900 mt-1">Tercatat Otomatis</p>
+                            </div>
+                            <div class="p-3 rounded-lg bg-slate-50 border border-slate-100">
+                                <p class="text-[11px] text-slate-500">Kontrol Stok</p>
+                                <p class="text-sm font-bold text-slate-800 mt-1">Real-Time Update</p>
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <div class="h-2.5 bg-brand-100 rounded-full w-full"></div>
+                            <div class="h-2.5 bg-brand-200 rounded-full w-4/5"></div>
+                            <div class="h-2.5 bg-slate-100 rounded-full w-3/5"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARA KERJA -->
+    <section id="cara-kerja" class="py-16 sm:py-24 bg-white">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <h2 class="text-2xl sm:text-3xl font-bold text-slate-900">Alur Pemesanan & Pengerjaan</h2>
+                <p class="mt-3 text-slate-600 text-sm sm:text-base">Proses sederhana agar usaha Anda segera memiliki sistem administrasi sendiri.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="relative p-6 rounded-2xl bg-slate-50/70 border border-slate-100">
+                    <span class="text-3xl font-extrabold text-brand-200">01</span>
+                    <h3 class="text-base font-bold text-slate-900 mt-2 mb-2">Diskusi Kebutuhan</h3>
+                    <p class="text-sm text-slate-600">Ceritakan jenis usaha Anda dan bagian administrasi apa yang paling ingin dirapikan terlebih dahulu.</p>
+                </div>
+                <div class="relative p-6 rounded-2xl bg-slate-50/70 border border-slate-100">
+                    <span class="text-3xl font-extrabold text-brand-200">02</span>
+                    <h3 class="text-base font-bold text-slate-900 mt-2 mb-2">Penyiapan Sistem</h3>
+                    <p class="text-sm text-slate-600">Tim NOVERASITE menyiapkan sistem kasir/dashboard beserta akun admin dan anggota sesuai struktur tim Anda.</p>
+                </div>
+                <div class="relative p-6 rounded-2xl bg-slate-50/70 border border-slate-100">
+                    <span class="text-3xl font-extrabold text-brand-200">03</span>
+                    <h3 class="text-base font-bold text-slate-900 mt-2 mb-2">Siap Digunakan</h3>
+                    <p class="text-sm text-slate-600">Sistem diserahkan lengkap dengan panduan penggunaan agar langsung bisa dipakai operasional harian.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORM KONSULTASI / KONTAK -->
+    <section id="konsultasi" class="py-16 sm:py-24 bg-brand-900 text-white">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl sm:text-3xl font-bold">Siap Merapikan Administrasi Usaha Anda?</h2>
+            <p class="mt-3 text-brand-200 text-sm sm:text-base max-w-xl mx-auto">
+                Kirimkan detail kebutuhan usaha Anda. Pesan Anda akan langsung masuk ke sistem pengelolaan tim NOVERASITE untuk segera ditindaklanjuti.
+            </p>
+
+            <form id="formPermintaan" class="mt-10 bg-white text-slate-800 p-6 sm:p-8 rounded-2xl text-left shadow-xl max-w-xl mx-auto space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Anda / Pemilik Usaha</label>
+                    <input type="text" id="namaKlien" required placeholder="Contoh: Ibu Sari" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nama Toko / Jenis Usaha</label>
+                    <input type="text" id="namaUsaha" required placeholder="Contoh: Toko Kelontong Berkah" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Nomor WhatsApp</label>
+                    <input type="tel" id="waKlien" required placeholder="Contoh: 0812xxxxxxxx" class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-600">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-600 mb-1.5">Kebutuhan Sistem</label>
+                    <textarea id="kebutuhanKlien" rows="3" required placeholder="Ceritakan singkat kebutuhan pencatatan atau aplikasi yang diinginkan..." class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:border-brand-600"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold text-sm transition">
+                    Kirim Permintaan Konsultasi
+                </button>
+                <p id="statusForm" class="text-xs text-center text-brand-700 font-medium hidden pt-2"></p>
+            </form>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-slate-950 text-slate-400 py-10 text-sm">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <div class="font-bold text-white text-base">
+                NOVERA<span class="text-brand-400">SITE</span>
+            </div>
+            <p class="text-xs text-slate-500 text-center sm:text-right">
+                © 2026 NOVERASITE. Layanan Digital & Administrasi untuk UMKM Indonesia.
+            </p>
+        </div>
+    </footer>
+
+    <script>
+        // Simulasi sementara sebelum disambungkan ke database Supabase
+        document.getElementById('formPermintaan').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const status = document.getElementById('statusForm');
+            status.textContent = "Terima kasih! Data Anda telah dicatat. (Nanti akan otomatis tersimpan ke Dashboard Admin Supabase).";
+            status.classList.remove('hidden');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
