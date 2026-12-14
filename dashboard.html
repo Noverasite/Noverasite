@@ -437,6 +437,242 @@
         });
 
         renderAll();
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+        const SUPABASE_URL = 'https://kquujwgjgmupklgpdubb.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_Ab-ieUejcaun_a9U83AVBQ_xbB28p4a';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        let currentUser = null;
+        let isAdmin = false;
+        let projects = [];
+
+        async function initDashboard() {
+            const { data: { session }, error: sessionError } = await supabaseClient.auth.getSession();
+
+            if (sessionError || !session || !session.user) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            currentUser = session.user;
+            document.getElementById('userEmailLabel').textContent = currentUser.email || 'tim@noverasite.id';
+
+            const { data: profil } = await supabaseClient
+                .from('profil_tim')
+                .select('role')
+                .eq('id', currentUser.id)
+                .single();
+
+            isAdmin = profil && profil.role === 'admin';
+            document.getElementById('roleBadge').textContent = isAdmin ? 'Admin (Akses Penuh)' : 'Anggota Tim (Operasional)';
+
+            if (!isAdmin) {
+                document.querySelectorAll('.admin-only').forEach(el => el.style.display = 'none');
+            }
+
+            await loadProjects();
+        }
+
+        async function loadProjects() {
+            const { data, error } = await supabaseClient
+                .from('permintaan_klien')
+                .select('*')
+                .order('created_at', { ascending: false });
+
+            if (error) {
+                alert('Gagal memuat data dari Supabase: ' + error.message);
+                return;
+            }
+
+            projects = data || [];
+            renderAll();
+        }
+
+        function getStatusBadge(status) {
+            if (status === 'Selesai') return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-emerald-50 text-emerald-700">Selesai</span>';
+            if (status === 'Diproses') return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-brand-50 text-brand-700">Diproses</span>';
+            return '<span class="px-2.5 py-1 rounded-full text-xs font-bold bg-amber-50 text-amber-700">Baru Masuk</span>';
+        }
+
+        function renderAll() {
+            document.getElementById('statTotal').textContent = projects.length;
+            document.getElementById('statProses').textContent = projects.filter(p => p.status === 'Diproses').length;
+            document.getElementById('statSelesai').textContent = projects.filter(p => p.status === 'Selesai').length;
+
+            const recentBody = document.getElementById('recentTableBody');
+            if (projects.length === 0) {
+                recentBody.innerHTML = '<tr><td colspan="3" class="py-5 px-6 text-center text-slate-400">Belum ada permintaan klien masuk.</td></tr>';
+            } else {
+                recentBody.innerHTML = projects.slice(0, 3).map(p => `
+                    <tr>
+                        <td class="py-3.5 px-6">
+                            <div class="font-bold text-slate-900">${p.nama_klien}</div>
+                            <div class="text-xs text-slate-500">${p.nama_usaha} • ${p.wa_klien}</div>
+                        </td>
+                        <td class="py-3.5 px-6 text-slate-600">${p.kebutuhan}</td>
+                        <td class="py-3.5 px-6">${getStatusBadge(p.status)}</td>
+                    </tr>
+                `).join('');
+            }
+
+            const fullBody = document.getElementById('fullTableBody');
+            if (projects.length === 0) {
+                fullBody.innerHTML = '<tr><td colspan="4" class="py-6 px-6 text-center text-slate-400">Belum ada data permintaan atau proyek.</td></tr>';
+            } else {
+                fullBody.innerHTML = projects.map(p => `
+                    <tr>
+                        <td class="py-3.5 px-6">
+                            <div class="font-bold text-slate-900">${p.nama_klien}</div>
+                            <div class="text-xs text-slate-500">${p.nama_usaha} • ${p.wa_klien}</div>
+                        </td>
+                        <td class="py-3.5 px-6 text-slate-600">${p.kebutuhan}</td>
+                        <td class="py-3.5 px-6">
+                            <select onchange="updateStatus('${p.id}', this.value)" class="px-2.5 py-1 rounded-lg border border-slate-200 text-xs font-semibold bg-white">
+                                <option value="Baru Masuk" ${p.status === 'Baru Masuk' ? 'selected' : ''}>Baru Masuk</option>
+                                <option value="Diproses" ${p.status === 'Diproses' ? 'selected' : ''}>Diproses</option>
+                                <option value="Selesai" ${p.status === 'Selesai' ? 'selected' : ''}>Selesai</option>
+                            </select>
+                        </td>
+                        <td class="py-3.5 px-6 text-right">
+                            ${isAdmin
+                                ? `<button onclick="deleteProject('${p.id}')" class="text-xs font-bold text-rose-600 hover:underline">Hapus</button>`
+                                : `<span class="text-xs text-slate-400">Hanya Admin</span>`
+                            }
+                        </td>
+                    </tr>
+                `).join('');
+            }
+        }
+
+        async function updateStatus(id, newStatus) {
+            const { error } = await supabaseClient
+                .from('permintaan_klien')
+                .update({ status: newStatus })
+                .eq('id', id);
+
+            if (error) {
+                alert('Gagal memperbarui status: ' + error.message);
+                return;
+            }
+            await loadProjects();
+        }
+
+        async function deleteProject(id) {
+            if (!isAdmin) return;
+            const { error } = await supabaseClient
+                .from('permintaan_klien')
+                .delete()
+                .eq('id', id);
+
+            if (error) {
+                alert('Gagal menghapus data: ' + error.message);
+                return;
+            }
+            await loadProjects();
+        }
+
+        document.getElementById('addProjectForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            const clientVal = document.getElementById('projClient').value.trim();
+            const needVal = document.getElementById('projNeed').value.trim();
+            const statusVal = document.getElementById('projStatus').value;
+
+            const { error } = await supabaseClient
+                .from('permintaan_klien')
+                .insert([{
+                    nama_klien: clientVal,
+                    wa_klien: '-',
+                    nama_usaha: 'Input Internal Tim',
+                    kebutuhan: needVal,
+                    status: statusVal
+                }]);
+
+            if (error) {
+                alert('Gagal menyimpan data: ' + error.message);
+                return;
+            }
+
+            this.reset();
+            await loadProjects();
+        });
+
+        function switchTab(tabName) {
+            if (tabName === 'tim' && !isAdmin) return;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById('tab-' + tabName).classList.remove('hidden');
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('bg-brand-50', 'text-brand-700');
+                btn.classList.add('text-slate-600');
+            });
+            const activeBtn = document.getElementById('nav-' + tabName);
+            activeBtn.classList.remove('text-slate-600');
+            activeBtn.classList.add('bg-brand-50', 'text-brand-700');
+
+            const titles = {
+                ringkasan: 'Ringkasan Dashboard',
+                permintaan: 'Permintaan & Proyek',
+                layanan: 'Katalog & Modul POS',
+                tim: 'Tim & Hak Akses'
+            };
+            document.getElementById('pageTitle').textContent = titles[tabName] || 'Dashboard';
+
+            if (window.innerWidth < 1024) {
+                document.getElementById('sidebar').classList.add('-translate-x-full');
+                document.getElementById('sidebarOverlay').classList.add('hidden');
+            }
+        }
+
+        function toggleSidebar() {
+            const sb = document.getElementById('sidebar');
+            const ov = document.getElementById('sidebarOverlay');
+            sb.classList.toggle('-translate-x-full');
+            ov.classList.toggle('hidden');
+        }
+
+        async function logoutUser() {
+            await supabaseClient.auth.signOut();
+            window.location.href = 'login.html';
+        }
+
+        new Chart(document.getElementById('barChart'), {
+            type: 'bar',
+            data: {
+                labels: ['Jul', 'Agu', 'Sep', 'Okt', 'Nov', 'Des'],
+                datasets: [{
+                    label: 'Permintaan & Proyek',
+                    data: [2, 3, 4, 5, 6, 8],
+                    backgroundColor: '#7c3aed',
+                    borderRadius: 8
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { display: false } },
+                scales: { y: { beginAtZero: true, ticks: { stepSize: 2 } } }
+            }
+        });
+
+        new Chart(document.getElementById('donutChart'), {
+            type: 'doughnut',
+            data: {
+                labels: ['Kasir & Transaksi', 'Stok & Barang', 'Kustom & Multi-User'],
+                datasets: [{
+                    data: [45, 35, 20],
+                    backgroundColor: ['#7c3aed', '#a78bfa', '#ddd6fe'],
+                    borderWidth: 0
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: { legend: { position: 'bottom' } }
+            }
+        });
+
+        initDashboard();
     </script>
 </body>
-                              </html>
+</html>
