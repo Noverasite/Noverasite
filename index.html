@@ -527,7 +527,13 @@
         const SUPABASE_URL = 'https://kquujwgjgmupklgpdubb.supabase.co';
         const SUPABASE_KEY = 'sb_publishable_Ab-ieUejcaun_a9U83AVBQ_xbB28p4a';
         const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-
+function pilihPaket(namaPaket) {
+            const textarea = document.getElementById('kebutuhanKlien');
+            if (textarea) {
+                textarea.value = 'Saya tertarik dengan paket ' + namaPaket + '. Mohon informasi pemesanannya.';
+            }
+            document.getElementById('konsultasi').scrollIntoView({ behavior: 'smooth' });
+        }
         document.getElementById('formPermintaan').addEventListener('submit', async function(e) {
             e.preventDefault();
             const btn = this.querySelector('button[type="submit"]');
